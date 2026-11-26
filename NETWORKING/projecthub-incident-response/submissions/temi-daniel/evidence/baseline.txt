@@ -1,0 +1,32 @@
+PROJECTHUB NETWORK OPERATIONS
+HEALTHY BASELINE VERIFICATION
+Date: 18 November 2026
+
+1. SERVICE STATUS
+- DNS process: Running
+- API process: Running
+- Gateway process: Running
+- Worker process: Running
+
+2. NETWORK CONNECTIVITY
+- API: 127.0.0.3:18081 TCP reachable
+- Gateway: 127.0.0.2:18080 TCP reachable
+
+3. DNS RESOLUTION
+- api.projecthub.test -> 127.0.0.3
+- edge.projecthub.test -> 127.0.0.2
+
+4. HTTP VERIFICATION
+- GET /health: HTTP 200
+- GET /projects: HTTP 200
+
+5. BACKGROUND WORKER
+- POST /tasks successfully created task ID 1.
+- Initial status: queued
+- Subsequent status: processed
+
+6. RESULT
+The healthy baseline was operational.
+DNS resolution, gateway connectivity, API health,
+project retrieval, task creation and background
+processing were successful.
