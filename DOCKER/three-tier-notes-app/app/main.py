@@ -10,7 +10,9 @@ from database import engine, get_db
 models.Base.metadata.create_all(bind=engine)
 
 app = FastAPI()
-
+@app.get("/health")
+def health_check():
+    return {"status": "healthy"}
 
 class NoteCreate(BaseModel):
   content: str
@@ -24,6 +26,8 @@ def create_note(note: NoteCreate, db: Session = Depends(get_db)):
   db.commit()
   db.refresh(new_note)
   return new_note
+
+#Health check endpoint to verify that the application is running
 
 
 # 2. READ ALL: Fetch all notes from PostgreSQL
