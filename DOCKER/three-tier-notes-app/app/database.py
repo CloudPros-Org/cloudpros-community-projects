@@ -3,7 +3,7 @@ from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
 import os
 
-# Replace 'postgres' and 'your_password' with your actual PostgreSQL username and password
+# Database connection URL for PostgreSQL using environment variables
 
 SQLALCHEMY_DATABASE_URL = (
     f"postgresql+psycopg://"
