@@ -133,3 +133,34 @@ Once the application is running, access:
 
 The `/notes` endpoint provides the application's note-management operations.
 
+## Some Challenges Faced and Solutions
+
+### 1. Nginx Configuration and Docker Build Context
+
+During the initial image build, Docker could not locate the Nginx configuration file. This was caused by the relationship between the Docker build context and the location of the configuration file.
+
+**Solution:** Corrected the file path and Dockerfile `COPY` instruction to ensure the configuration was available within the build context.
+
+### 2. Container Health Checks
+
+The initial Nginx health check returned an HTTP 404 response because it was checking the root endpoint (`/`), which was not defined by the application.
+
+**Solution:** Updated the health check to use the application's `/health` endpoint through the Nginx reverse proxy.
+
+### 3. Service Startup Dependencies
+
+Nginx and FastAPI depend on other services being available before they can perform their intended operations. Starting containers without considering service readiness can result in failed requests or unsuccessful health checks.
+
+**Solution:** Implemented Docker Compose `depends_on` with the `service_healthy` condition to coordinate service startup based on health-check results.
+
+### 4. Environment Variable Configuration
+
+Managing database credentials and connection settings across the application and Docker Compose initially presented challenges, particularly when the `.env` file was located separately from the application source code.
+
+**Solution:** Centralized configuration using environment variables and Docker Compose `env_file`, allowing the application to access database connection details without hardcoding credentials.
+
+### 5. Container Networking
+
+Understanding how services communicate across separate Docker networks was another challenge, particularly when troubleshooting connectivity between Nginx, FastAPI and PostgreSQL.
+
+**Solution:** Configured separate frontend and backend networks, allowing FastAPI to communicate with both Nginx and PostgreSQL while keeping Nginx and PostgreSQL on separate networks.
