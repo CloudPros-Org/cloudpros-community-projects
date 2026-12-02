@@ -71,3 +71,4 @@ def delete_note(note_id: int, db: Session = Depends(get_db)):
 
 
 print(os.listdir())
+ 
